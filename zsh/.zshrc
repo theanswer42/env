@@ -74,11 +74,7 @@ plugins=(
     gcloud
     git
     golang
-    kubectl
-    pipenv
-    # pyenv
-    # virtualenv
-    # direnv
+    direnv
     fzf
 )
 
@@ -89,20 +85,13 @@ source $ZSH/oh-my-zsh.sh
 # remember to remove the binding to ls in
 # $ZSH/lib/key-bindings.zsh
 
-# powerline
-source /usr/share/powerline/bindings/zsh/powerline.zsh
+# starship
+eval "$(starship init zsh)"
 
 # export MANPATH="/usr/local/man:$MANPATH"
 
 # You may need to manually set your language environment
 # export LANG=en_US.UTF-8
-
-# Preferred editor for local and remote sessions
-if [[ -n $SSH_CONNECTION ]]; then
-  export EDITOR='vim'
-else
-  export EDITOR='emacs'
-fi
 
 # Compilation flags
 # export ARCHFLAGS="-arch x86_64"
@@ -112,12 +101,6 @@ fi
 # users are encouraged to define aliases within the ZSH_CUSTOM folder.
 # For a full list of active aliases, run `alias`.
 #
-# Example aliases
-# alias zshconfig="mate ~/.zshrc"
-# alias ohmyzsh="mate ~/.oh-my-zsh"
-
-alias docker='sudo docker'
-alias pipy='pipenv run python'
 
 HISTSIZE=1000
 HISTFILESIZE=2000
@@ -128,12 +111,3 @@ HISTFILESIZE=2000
 source /usr/share/doc/fzf/examples/key-bindings.zsh
 source /usr/share/doc/fzf/examples/completion.zsh
 
-# TODO: chroot
-
-# pyenv
-export PATH="${HOME}/.pyenv/bin:$PATH"
-eval "$(pyenv init -)"
-eval "$(pyenv virtualenv-init -)"
-
-# Add RVM to PATH for scripting. Make sure this is the last PATH variable change.
-export PATH="$PATH:$HOME/.rvm/bin"
