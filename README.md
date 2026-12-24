@@ -11,11 +11,18 @@ cp .zprofile ~/
 I like the idea of keeping a common `.profile` that gets sourced 
 by `.zprofile`.
 
-## powerline
+## starship
+Shell prompt. Install from: https://starship.rs
+
 ```
-sudo apt install powerline
+mkdir -p ~/.config
+cp starship/starship.toml ~/.config/starship.toml
 ```
-See powerline config in the powerline directory.
+`.zshrc` runs `starship init zsh`. The config needs a font with powerline glyphs
+(e.g. `sudo apt install fonts-powerline`).
+
+This replaces powerline. The old config is still in the powerline directory, for
+reference while the starship config is being tuned.
 
 ## emacs
 (out of date)

@@ -1,0 +1,94 @@
+# Port of the powerline shell theme/colorscheme in ../powerline ("theanswer42").
+# Needs a font with powerline glyphs. Install: cp starship.toml ~/.config/starship.toml
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = false
+palette = "theanswer42"
+
+# `prev_bg` is the background of whatever segment came before, so the arrows
+# stay correct when optional segments (virtualenv, jobs, ...) are hidden.
+format = "$hostname$username$python$directory$jobs[](fg:prev_bg) "
+right_format = "$status$git_branch$git_status"
+
+# Names and 256-color codes from powerline/colors.json
+[palettes.theanswer42]
+white = "231"
+gray3 = "239"
+gray9 = "250"
+darkestgreen = "22"
+darkestcyan = "23"
+darkestred = "52"
+darkorange = "94"
+brightred = "160"
+mediumorange = "166"
+brightyellow = "220"
+
+## Left prompt
+
+[hostname]
+ssh_only = true
+style = "fg:brightyellow bg:mediumorange"
+format = "[ $hostname ]($style)[](fg:prev_bg bg:gray3)"
+
+[username]
+show_always = true
+style_user = "bold fg:gray9 bg:gray3"
+style_root = "bold fg:white bg:brightred"
+format = "[ $user ]($style)"
+
+# Only used to show the active virtualenv, never the python version.
+[python]
+detect_extensions = []
+detect_files = []
+detect_folders = []
+style = "fg:gray9 bg:darkestcyan"
+format = "([](fg:prev_bg bg:darkestcyan)[ ⓔ $virtualenv ]($style))"
+
+[directory]
+truncation_length = 0 # done below; see substitutions
+truncate_to_repo = false
+style = "fg:gray9 bg:gray3"
+read_only = ""
+format = "[](fg:prev_bg bg:gray3)[ $path ]($style)"
+# Powerline-style dividers between path components. Starship substitutes before
+# it truncates, and the "/"s are gone by then, so truncation is a rule here too.
+# Applied in order. The "∕" is U+2215, so that the last rule leaves it alone.
+substitutions = [
+  # keep the last 3 directories of a deep path
+  { from = '^[^/]*/.+/([^/]+/[^/]+/[^/]+)$', to = "⋯/$1", regex = true },
+  # keep a visible root
+  { from = '^/$', to = "∕", regex = true },
+  { from = '^/(.+)$', to = "∕/$1", regex = true },
+  { from = "/", to = "  " },
+]
+
+[jobs]
+symbol = ""
+number_threshold = 1
+style = "fg:brightyellow bg:mediumorange"
+format = "[](fg:prev_bg bg:mediumorange)[ $number ]($style)"
+
+## Right prompt
+
+# Shown only on failure; for pipelines, shows every exit code.
+[status]
+disabled = false
+symbol = ""
+recognize_signal_code = false
+pipestatus = true
+pipestatus_separator = " "
+pipestatus_segment_format = "$status"
+style = "fg:white bg:darkestred"
+format = "[](fg:darkestred)[ $status ]($style)"
+pipestatus_format = "[](fg:darkestred)[ $pipestatus ]($style)"
+
+[git_branch]
+symbol = "\ue0a0 "
+style = "fg:gray9 bg:darkestgreen"
+format = "[](fg:darkestgreen bg:prev_bg)[ $symbol$branch ]($style)"
+
+# Starship can't recolor the branch by repo state, so a dirty (or ahead/behind)
+# repo gets this extra orange segment instead.
+[git_status]
+style = "fg:gray9 bg:darkorange"
+format = "([](fg:darkorange bg:prev_bg)[ $all_status$ahead_behind ]($style))"
